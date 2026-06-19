@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Kalau yang diminta adalah file nyata (misal /public/css/style.css) → biarkan
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Kalau yang diminta adalah folder nyata → biarkan
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Selain itu → arahkan semua ke index.php, URL aslinya dikirim sebagai ?url=...
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
