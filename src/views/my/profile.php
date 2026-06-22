@@ -11,9 +11,9 @@
     </header>
 
     <div class="profile-grid">
-        <aside class="profile-sidebar">
+        <aside class="container-card">
             <h4 class="card-title flex">Informasi Profil</h4>
-            <div class="profile-info">
+            <div class="info-items">
                 <div class="info-item">
                     <p class="info-label">NAMA LENGKAP</p>
                     <p class="info-value">John Doe</p>
@@ -118,8 +118,3 @@
         </main>
     </div>
 </section>
-
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>
-    lucide.createIcons();
-</script>

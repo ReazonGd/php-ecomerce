@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/public/style.css">
     <title>Login</title>
 </head>
 
@@ -12,19 +12,18 @@
     <section class="login">
 
         <div class="w-full flex center flex-col">
-
             <h1>KOMP JAYA.</h1>
             <p class="muted">Belum punya akun? <a href="/auth/register" class="link">daftar</a>.</p>
             <br>
             <br>
-            <form action="" class="w-full" style="max-width: 474px;">
-                <div class="form-input">
+            <form action="" class="w-full container-card" style="max-width: 474px;">
+                <div class="form-group">
                     <label for="email">email</label>
-                    <input type="text" id="email" name="email" required>
+                    <input type="text" id="email" name="email" required class="form-input">
                 </div>
-                <div class="form-input">
+                <div class="form-group">
                     <label for="password">password</label>
-                    <input type="password" id="password" name="password" required>
+                    <input type="password" id="password" name="password" required class="form-input">
                 </div>
 
                 <br>

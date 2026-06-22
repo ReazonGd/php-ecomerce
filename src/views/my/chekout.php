@@ -166,11 +166,11 @@ Indonesia</textarea>
             </div>
 
             <!-- Promo Code -->
-            <div class="promo-section">
-                <h4 class="promo-title"><i data-lucide="tag" class="icon-inline"></i> Kode Promo</h4>
-                <div class="promo-input-group">
+            <div class="">
+                <h4 class=""><i data-lucide="tag" class="icon-inline"></i> Kode Promo</h4>
+                <div class="input-group">
                     <input type="text" class="form-input promo-input" placeholder="Masukkan kode promo...">
-                    <button class="btn-promo">Terapkan</button>
+                    <button class="btn active">Terapkan</button>
                 </div>
             </div>
 
@@ -193,7 +193,3 @@ Indonesia</textarea>
     </div>
 </section>
 
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>
-    lucide.createIcons();
-</script>

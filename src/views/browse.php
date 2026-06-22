@@ -114,8 +114,6 @@
     </div>
 </section>
 
-<script src="https://unpkg.com/lucide@latest"></script>
 <script>
-    lucide.createIcons();
     document.getElementById('searchInput').value = (new URLSearchParams(window.location.search)).get('s') || '';
 </script>
