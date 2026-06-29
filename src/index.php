@@ -4,7 +4,18 @@ require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/config/database.php';
 
 // helper require_once __DIR__ . '/helpers/app.php';
-require_once __DIR__ . '/helpers/app.php';
+require_once __DIR__ . '/core/util.php';
+require_once __DIR__ . '/core/database.php';
+require_once __DIR__ . '/core/session.php';
+
+require_once __DIR__ . '/models/base.php';
+require_once __DIR__ . '/models/user.php';
+require_once __DIR__ . '/models/product.php';
+require_once __DIR__ . '/models/cart.php';
+require_once __DIR__ . '/models/cartItems.php';
+require_once __DIR__ . '/models/order.php';
+
+Session::start();
 
 $requestMethod = strtolower($_SERVER['REQUEST_METHOD']);
 
@@ -20,12 +31,6 @@ $params = array_slice($segments, 2);
 
 $controllerFile = __DIR__ . '/controllers/' . $controllerName . '.php';
 
-function render404(): void
-{
-    http_response_code(404);
-    view('404', ['pageTitle' => 'halaman tidak ditemukan']);
-    exit;
-}
 
 function useLayout(string $controller): bool
 {
@@ -33,7 +38,7 @@ function useLayout(string $controller): bool
 }
 
 if (!file_exists($controllerFile)) {
-    render404();
+    notFound();
 }
 
 require_once $controllerFile;
@@ -41,13 +46,13 @@ require_once $controllerFile;
 $className = ucfirst($controllerName) . 'Controller';
 
 if (!class_exists($className)) {
-    render404();
+    notFound();
 }
 
 $controller = new $className();
 
 if (!method_exists($controller, $method)) {
-    render404();
+    notFound();
 }
 
 call_user_func_array(

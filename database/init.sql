@@ -53,7 +53,6 @@ CREATE TABLE catalogs (
 -- ------------------------------------------------------------
 CREATE TABLE products (
   id          BIGINT UNSIGNED   NOT NULL AUTO_INCREMENT,
-  catalog_id  BIGINT UNSIGNED   NOT NULL,
   name        VARCHAR(200)      NOT NULL,
   description TEXT                  NULL,
   price       DECIMAL(12, 2)    NOT NULL,
@@ -64,6 +63,7 @@ CREATE TABLE products (
   created_at  TIMESTAMP         NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at  TIMESTAMP         NOT NULL DEFAULT CURRENT_TIMESTAMP
                                            ON UPDATE CURRENT_TIMESTAMP,
+  catalog_id  BIGINT UNSIGNED,
   PRIMARY KEY (id),
   UNIQUE KEY uq_products_sku (sku),
   KEY idx_products_catalog (catalog_id),
@@ -130,6 +130,12 @@ CREATE TABLE orders (
                      'finished',
                      'ended'
                    )                NOT NULL DEFAULT 'sended',
+  payment_status ENUM(
+    'pending',
+    'paid',
+    'failed',
+    'refunded'
+  )                                 NOT NULL DEFAULT 'pending',
   total_amount     DECIMAL(14, 2)   NOT NULL,
   shipping_address TEXT             NOT NULL,
   payment_method   VARCHAR(80)          NULL,  -- e.g. 'bank_transfer', 'cod'

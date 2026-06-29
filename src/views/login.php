@@ -1,39 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
+<section class="w-full max-w-[474px] p-6 mx-auto">
+    <div class="flex flex-col items-center text-center mb-8">
+        <h1 class="text-4xl font-extrabold text-white mb-2">KOMP JAYA.</h1>
+        <p class="text-brand-mute">Belum punya akun? <a href="/auth/register" class="text-primary hover:underline font-semibold">daftar</a>.</p>
+    </div>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/public/style.css">
-    <title>Login</title>
-</head>
+    <form action="/auth/login" method="post" class="bg-brand-secondary p-8 rounded-xl border border-white/10 shadow-2xl flex flex-col gap-5">
+        <?php $error = Session::getFlash('error');
+        if ($error): ?>
+            <div class="bg-red-600/20 p-2 rounded-lg border border-red-600"><?= htmlspecialchars($error) ?></div>
+        <?php endif; ?>
+        <?php $success = Session::getFlash('success');
+        if ($success): ?>
+            <div class="bg-primary/20 p-2 rounded-lg border border-primary"><?= htmlspecialchars($success) ?></div>
+        <?php endif; ?>
 
-<body>
-    <section class="login">
+        <input
+            type="hidden"
+            name="_from"
+            value="<?= $_GET['from'] ?? '' ?>">
 
-        <div class="w-full flex center flex-col">
-            <h1>KOMP JAYA.</h1>
-            <p class="muted">Belum punya akun? <a href="/auth/register" class="link">daftar</a>.</p>
-            <br>
-            <br>
-            <form action="" class="w-full container-card" style="max-width: 474px;">
-                <div class="form-group">
-                    <label for="email">email</label>
-                    <input type="text" id="email" name="email" required class="form-input">
-                </div>
-                <div class="form-group">
-                    <label for="password">password</label>
-                    <input type="password" id="password" name="password" required class="form-input">
-                </div>
-
-                <br>
-                <br>
-                <br>
-
-                <button type="submit" class="btn active w-full" disabled>Login</button>
-            </form>
+        <div class="flex flex-col gap-2">
+            <label for="email" class="text-sm font-semibold tracking-wide text-brand-mute uppercase">email</label>
+            <input type="text" id="email" name="email" required class="bg-brand-input text-white rounded-lg p-3 border-none focus:ring-2 focus:ring-primary w-full text-base focus:outline-none">
         </div>
-    </section>
-</body>
 
-</html>
+        <div class="flex flex-col gap-2">
+            <label for="password" class="text-sm font-semibold tracking-wide text-brand-mute uppercase">password</label>
+            <input type="password" id="password" name="password" required class="bg-brand-input text-white rounded-lg p-3 border-none focus:ring-2 focus:ring-primary w-full text-base focus:outline-none">
+        </div>
+
+        <button type="submit" class="bg-primary hover:bg-primary-dark disabled:opacity-50 text-white rounded-lg py-3 font-semibold transition-all mt-4 w-full">Login</button>
+    </form>
+</section>
