@@ -18,3 +18,9 @@ function notFound()
     view('404', ['pageTitle' => 'halaman tidak ditemukan']);
     exit;
 }
+function notAllowed()
+{
+    http_response_code(403);
+    view('403', ['pageTitle' => 'Akses ditolak']);
+    exit;
+}

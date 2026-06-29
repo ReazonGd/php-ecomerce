@@ -51,7 +51,7 @@ foreach ($cartList as $item) {
                 <div class="flex flex-col gap-4">
                     <?php foreach ($cartList as $cl): ?>
                         <div class="flex items-center gap-4 border-b border-white/5 pb-4 last:border-none last:pb-0">
-                            <img src="<?= $cl['image_url'] ?>" alt="Kaos" class="w-16 h-16 rounded-lg object-cover border border-white/10">
+                            <img src="<?= $cl['image_url'] ?>" class="w-16 h-16 rounded-lg object-cover border border-white/10">
                             <div class="flex-1 min-w-0">
                                 <p class="text-sm font-semibold text-white truncate"><?= $cl['name'] ?></p>
                                 <p class="text-xs text-brand-mute mb-1"><?= $cl['sku'] ?></p>

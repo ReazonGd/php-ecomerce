@@ -18,7 +18,7 @@ $productOnCart = $productOnCart ?? [];
 <section class="max-w-[67rem] mx-auto px-5 py-8">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="flex flex-col gap-4">
-            <img src="<?= $productData['image_url'] ?>" alt="Keyboard Mechanical" class="w-full aspect-[4/3] object-cover rounded-xl border border-white/10 shadow-lg">
+            <img src="<?= $productData['image_url'] ?>" class="w-full aspect-[4/3] object-cover rounded-xl border border-white/10 shadow-lg">
             <!-- <div class="grid grid-cols-3 gap-4">
                 <img src="https://images.pexels.com/photos/31076950/pexels-photo-31076950.jpeg" alt="thumb" class="aspect-[4/3] object-cover rounded-lg border border-white/10 cursor-pointer hover:border-primary transition-all">
                 <img src="https://images.pexels.com/photos/31076950/pexels-photo-31076950.jpeg" alt="thumb" class="aspect-[4/3] object-cover rounded-lg border border-white/10 cursor-pointer hover:border-primary transition-all">
@@ -35,7 +35,7 @@ $productOnCart = $productOnCart ?? [];
 
 
             <div class="flex items-baseline gap-3">
-                <span class="text-3xl font-extrabold text-primary">Rp 400.000</span>
+                <span class="text-3xl font-extrabold text-primary">Rp <?= number_format($productData['price'], 0, ',', '.') ?></span>
                 <!-- <span class="text-sm text-brand-mute line-through">Rp 550.000</span> -->
                 <!-- <span class="bg-rose-500/20 text-rose-400 text-xs font-bold px-2 py-0.5 rounded border border-rose-500/30">27% OFF</span> -->
             </div>

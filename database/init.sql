@@ -24,7 +24,6 @@ CREATE TABLE users (
   address       TEXT                  NULL,
   role           ENUM(
                      'admin',
-                     'employee',
                      'customer'
                    )                NOT NULL DEFAULT 'customer',
   created_at    TIMESTAMP         NOT NULL DEFAULT CURRENT_TIMESTAMP,

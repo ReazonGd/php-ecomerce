@@ -7,14 +7,16 @@ class orderModel extends BaseModel
         int $total_amount,
         string $payment_method,
         string $notes,
+        string $shipping_address,
     ) {
-        $this->query('INSERT INTO orders (user_id, cart_id, total_amount, payment_method, notes)
-        VALUES (:user_id, :cart_id, :total_amount, :payment_method, :notes)', [
+        $this->query('INSERT INTO orders (user_id, cart_id, total_amount, payment_method, notes, shipping_address)
+        VALUES (:user_id, :cart_id, :total_amount, :payment_method, :notes, :shipping_address)', [
             ':user_id' => $user_id,
             ':cart_id' => $cart_id,
             ':total_amount' => $total_amount,
             ':payment_method' => $payment_method,
-            ':notes' => $notes
+            ':notes' => $notes,
+            ':shipping_address' => $shipping_address
         ]);
 
         return (int) $this->db->lastInsertId();

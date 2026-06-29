@@ -234,7 +234,7 @@ $url        = '/admin/product'
                     <?php endif; ?>
                 </div>
 
-                <?php include __DIR__ . '/q../../components/pagination.php';  ?>
+                <?php include __DIR__ . '/../../components/pagination.php';  ?>
             </div>
         </main>
     </div>

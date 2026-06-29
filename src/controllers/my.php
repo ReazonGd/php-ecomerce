@@ -35,25 +35,48 @@ class myController
             'cartList' => $cartList
         ]);
     }
-    public function get_cart()
+
+    public function get_transaction($id = 'index')
     {
-        // view('user', ['pageTitle' => 'profilku']);
+        if ($id == 'index')
+            view('user/transaction', ['pageTitle' => 'semua transaksi']);
+        else {
+            if (!filter_var($id, FILTER_VALIDATE_INT)) notFound();
+
+            $user_id    = Session::get('user_id');
+            $id = (int) $id;
+            $order = $this->order->getOrderById($id);
+            if (!$order) notFound();
+
+            if ($order['user_id'] !== $user_id) notAllowed();
+            
+            $userData = $this->user->findById($user_id);
+            $cart = $this->carts->getCartById($order['cart_id']);
+            $cartList = $this->cartItems->getItemsByCartId($order['cart_id']);
+
+            view('user/transaction-detail', [
+                'pageTitle' => 'transaksi #' . $id,
+                'cart' => $cart,
+                'order' => $order,
+                'cartList' => $cartList,
+                'userData' => $userData
+            ]);
+        }
     }
 
-    public function get_transaction($id)
-    {
-        if ($id)
-            view('user/transaction-detail', ['pageTitle' => 'transaksi #' . $id]);
-        else
-            view('user/transaction', ['pageTitle' => 'semua transaksi']);
-    }
     public function get_checkout()
     {
-        view('user/chekout', ['pageTitle' => 'chekout']);
-    }
-    public function get_payment()
-    {
-        view('user/payment', ['pageTitle' => 'chekout']);
+        $user_id = Session::get('user_id');
+
+        $userData = $this->user->findById($user_id);
+        $cartData = $this->carts->getOpenCartsByUserId($user_id);
+        $cartList = $this->cartItems->getAllItemOnActiveCart($user_id);
+        view('user/chekout', [
+            'pageTitle' => 'chekout',
+            'userData' => $userData,
+            'cartData' => $cartData,
+            'cartList' => $cartList
+        ]);
     }
 
     public function post_transaction() {}
@@ -103,5 +126,42 @@ class myController
                 break;
         }
         header('Location: ' . BASE_URL . $from);
+    }
+
+    public function post_checkout()
+    {
+        $from = $_POST['_from'] ?? '/my';
+
+        $user_id = Session::get('user_id');
+        $shipping_address = trim($_POST['address'] ?? '');
+        $payment = trim($_POST['payment'] ?? '');
+        $notes = trim($_POST['notes'] ?? '');
+
+        $open_cart = $this->carts->getOpenCartByUserId($user_id);
+        if (!$open_cart) {
+            Session::flash('errors', 'keranjang kosong atau tidak ada.');
+            header('Location: ' . BASE_URL . $from);
+        }
+
+        $cart_items = $this->cartItems->getAllItemOnActiveCart($user_id);
+
+        if (count($cart_items) == 0) {
+            Session::flash('errors', 'keranjang kosong atau tidak ada.');
+            header('Location: ' . BASE_URL . $from);
+        }
+
+        $total = 0;
+
+        foreach ($cart_items as $item) {
+            $total += $item['quantity'] * $item['unit_price'];
+        }
+
+        $ppn = $total * 0.11;
+        $grandTotal = $total + $ppn;
+
+        $this->order->createOrder($user_id, $open_cart['id'], $grandTotal, $payment, $notes, $shipping_address);
+        $order_id = $this->carts->updateStatus($open_cart['id'], 'checked_out');
+
+        header('Location: ' . BASE_URL . '/my/payment/' . $order_id);
     }
 }

@@ -41,19 +41,12 @@ class cartItemsModel extends BaseModel
         ]);
     }
 
-    public function getItemsByCartId(int $cart_id)
-    {
-        return $this->query('SELECT * FROM cart_items WHERE cart_id=:cart_id', [
-            ':cart_id' => $cart_id
-        ])->fetchAll();
-    }
-
-    public function getItemsById(int $id)
-    {
-        return $this->query('SELECT * FROM cart_items WHERE id=:id', [
-            ':id' => $id
-        ])->fetch();
-    }
+    // public function getItemsByCartId(int $cart_id)
+    // {
+    //     return $this->query('SELECT * FROM cart_items WHERE cart_id=:cart_id', [
+    //         ':cart_id' => $cart_id
+    //     ])->fetchAll();
+    // }
 
     public function deleteInactiveItems(int $cart_id)
     {
@@ -102,6 +95,46 @@ class cartItemsModel extends BaseModel
             AND c.user_id = :user_id",
             [
                 ':user_id' => $user_id
+            ]
+        )->fetchAll();
+    }
+
+    public function getItemById(int $id)
+    {
+        return $this->query('SELECT * FROM cart_items WHERE id=:id', [
+            ':id' => $id
+        ])->fetchAll();
+    }
+
+
+
+    public function getItemsByCartId(int $cart_id)
+    {
+        return $this->query(
+            "SELECT
+            ci.id,
+            ci.cart_id,
+            ci.product_id,
+            ci.quantity,
+            ci.unit_price,
+
+            p.name,
+            p.description,
+            p.image_url,
+            p.price,
+            p.stock_qty,
+            p.sku,
+
+            c.id AS cart_id
+        FROM carts c
+        INNER JOIN cart_items ci
+            ON c.id = ci.cart_id
+        INNER JOIN products p
+            ON p.id = ci.product_id
+        WHERE
+            c.id = :id",
+            [
+                ':id' => $cart_id
             ]
         )->fetchAll();
     }

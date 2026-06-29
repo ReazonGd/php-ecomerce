@@ -19,9 +19,9 @@ class cartsModel extends BaseModel
 
     function getCartById(int $id)
     {
-        return $this->query('SELECT * FORM carts WHERE id = :id', [
+        return $this->query('SELECT * FROM carts WHERE id=:id', [
             ':id' => $id
-        ])->fetch();
+        ])->fetch() ?: null;
     }
 
     function getOpenCartsByUserId(int $userId)
