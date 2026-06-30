@@ -2,6 +2,7 @@
 $userData = $userData ?? [];
 $cartData = $cartData ?? [];
 $cartList = $cartList ?? [];
+$orders = $orders ?? [];
 
 $total = 0;
 foreach ($cartList as $item) {
@@ -48,49 +49,44 @@ foreach ($cartList as $item) {
         <main class="flex flex-col gap-6">
             <div class="bg-brand-secondary p-6 rounded-xl border border-white/10 shadow-lg flex flex-col gap-5">
                 <h4 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="shopping-cart" class="w-5 h-5 text-primary"></i> Keranjang Belanja</h4>
-                <div class="flex flex-col gap-4">
-                    <?php foreach ($cartList as $cl): ?>
-                        <div class="flex items-center gap-4 border-b border-white/5 pb-4 last:border-none last:pb-0">
-                            <img src="<?= $cl['image_url'] ?>" class="w-16 h-16 rounded-lg object-cover border border-white/10">
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-semibold text-white truncate"><?= $cl['name'] ?></p>
-                                <p class="text-xs text-brand-mute mb-1"><?= $cl['sku'] ?></p>
-                                <p class="text-xs text-brand-mute"><strong><?= number_format($cl['unit_price'], 0, ',', '.'); ?></strong> × <?= $cl['quantity'] ?> = <strong><?= number_format($cl['unit_price'] * $cl['quantity'], 0, ',', '.') ?></strong></p>
-                            </div>
+                <?php if (empty($cartList)): ?>
+                    <div class="min-h-40 flex flex-col gap-3 items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center">
+                            <i data-lucide="package-x" class="w-6 h-6 text-brand-mute"></i>
                         </div>
-                    <?php endforeach; ?>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-2">
-                    <span class="text-sm text-brand-mute font-medium">Total Keranjang:</span>
-                    <div class="flex gap-4 items-center">
-                        <span class="text-lg font-bold text-primary">Rp <?= number_format($total, 0, ',', '.'); ?></span>
-                        <a href="/my/checkout" class="bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-primary/30">
-                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
-                            Checkout
+                        <p class="text-brand-mute text-sm">wah, kosong nih..</p>
+                        <a href="/browse" class="bg-primary hover:bg-primary-dark text-white px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all shadow-md hover:shadow-primary/20">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            <span>Mulai belanja</span>
                         </a>
+                    </div>
+                <?php else: ?>
+                    <div class="flex flex-col gap-4">
+                        <?php foreach ($cartList as $cl): ?>
+                            <div class="flex items-center gap-4 border-b border-white/5 pb-4 last:border-none last:pb-0">
+                                <img src="<?= $cl['image_url'] ?>" class="w-16 h-16 rounded-lg object-cover border border-white/10">
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-semibold text-white truncate"><?= $cl['name'] ?></p>
+                                    <p class="text-xs text-brand-mute mb-1"><?= $cl['sku'] ?></p>
+                                    <p class="text-xs text-brand-mute"><strong><?= number_format($cl['unit_price'], 0, ',', '.'); ?></strong> × <?= $cl['quantity'] ?> = <strong><?= number_format($cl['unit_price'] * $cl['quantity'], 0, ',', '.') ?></strong></p>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
 
                     </div>
-                </div>
-            </div>
+                    <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-2">
+                        <span class="text-sm text-brand-mute font-medium">Total Keranjang:</span>
+                        <div class="flex gap-4 items-center">
+                            <span class="text-lg font-bold text-primary">Rp <?= number_format($total, 0, ',', '.'); ?></span>
+                            <a href="/my/checkout" class="bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-primary/30">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                                Checkout
+                            </a>
 
-            <div class="bg-brand-secondary p-6 rounded-xl border border-white/10 shadow-lg flex flex-col gap-5">
-                <h4 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="package" class="w-5 h-5 text-primary"></i> Status Transaksi</h4>
-                <div class="flex flex-col gap-3">
-                    <div class="flex items-center gap-4 bg-amber-500/10 border border-amber-500/20 rounded-lg p-4">
-                        <i data-lucide="send" class="w-5 h-5 text-amber-400"></i>
-                        <div>
-                            <p class="text-sm font-semibold text-white">Order #1234</p>
-                            <p class="text-xs text-brand-mute">Status: <strong class="text-amber-400">Diproses</strong></p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-4 bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-4">
-                        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
-                        <div>
-                            <p class="text-sm font-semibold text-white">Order #1220</p>
-                            <p class="text-xs text-brand-mute">Status: <strong class="text-emerald-400">Selesai</strong></p>
-                        </div>
-                    </div>
-                </div>
+                <?php endif; ?>
+
             </div>
 
             <div class="bg-brand-secondary p-6 rounded-xl border border-white/10 shadow-lg flex flex-col gap-5">
@@ -103,27 +99,33 @@ foreach ($cartList as $item) {
                                 <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider">Order</th>
                                 <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider">Status</th>
                                 <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider text-right">Total</th>
+                                <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="border-b border-white/5 last:border-none hover:bg-white/5 transition-colors">
-                                <td class="py-4 text-sm text-white">10 Jun 2026</td>
-                                <td class="py-4 text-sm text-white"><strong>#1234</strong></td>
-                                <td class="py-4 text-sm"><span class="inline-block bg-amber-500/20 text-amber-400 text-xs px-2 py-0.5 rounded border border-amber-500/30 font-medium">processed</span></td>
-                                <td class="py-4 text-sm text-right text-white">Rp120.000</td>
-                            </tr>
-                            <tr class="border-b border-white/5 last:border-none hover:bg-white/5 transition-colors">
-                                <td class="py-4 text-sm text-white">28 Mei 2026</td>
-                                <td class="py-4 text-sm text-white"><strong>#1220</strong></td>
-                                <td class="py-4 text-sm"><span class="inline-block bg-emerald-500/20 text-emerald-400 text-xs px-2 py-0.5 rounded border border-emerald-500/30 font-medium">finished</span></td>
-                                <td class="py-4 text-sm text-right text-white">Rp80.000</td>
-                            </tr>
-                            <tr class="border-b border-white/5 last:border-none hover:bg-white/5 transition-colors">
-                                <td class="py-4 text-sm text-white">15 Mei 2026</td>
-                                <td class="py-4 text-sm text-white"><strong>#1215</strong></td>
-                                <td class="py-4 text-sm"><span class="inline-block bg-emerald-500/20 text-emerald-400 text-xs px-2 py-0.5 rounded border border-emerald-500/30 font-medium">finished</span></td>
-                                <td class="py-4 text-sm text-right text-white">Rp250.000</td>
-                            </tr>
+                            <?php foreach ($orders as $od): ?>
+                                <tr class="border-b border-white/5 last:border-none hover:bg-white/5 transition-colors">
+                                    <td class="py-4 text-sm text-white"><?= (new DateTime($od['ordered_at']))->format('d-m-Y') ?></td>
+                                    <td class="py-4 text-sm text-white"><strong>#<?= $od['id'] ?></strong></td>
+                                    <td class="py-4 text-sm">
+                                        <?php if ($od['status'] === 'sended'): ?>
+                                            <span class="inline-block bg-sky-500/20 text-sky-400 text-xs px-2.5 py-0.5 rounded border border-sky-500/30 font-medium">sended</span>
+                                        <?php elseif ($od['status'] === 'processed'): ?>
+                                            <span class="inline-block bg-amber-500/20 text-amber-400 text-xs px-2.5 py-0.5 rounded border border-amber-500/30 font-medium">processed</span>
+                                        <?php elseif ($od['status'] === 'finished'): ?>
+                                            <span class="inline-block bg-emerald-500/20 text-emerald-400 text-xs px-2.5 py-0.5 rounded border border-emerald-500/30 font-medium">finished</span>
+                                        <?php else: ?>
+                                            <span class="inline-block bg-white/10 text-brand-mute text-xs px-2.5 py-0.5 rounded border border-white/10 font-medium">ended</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td class="py-4 text-sm text-right text-white">Rp <?= number_format($od['total_amount'], 0, ',', '.'); ?></td>
+                                    <td class="py-4 text-sm text-right">
+                                        <a href="/my/transaction/<?= $od['id'] ?>" class="bg-primary/20 hover:bg-primary/30 text-primary border border-primary/30 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                                            Detail
+                                        </a>
+                                    </td>
+                                </tr>
+                            <?php endforeach ?>
                         </tbody>
                     </table>
                 </div>

@@ -19,14 +19,14 @@ class UserModel extends BaseModel
         return (int) $this->query('SELECT COUNT(*) FROM users WHERE email = :e', [':e' => $email])->fetchColumn() > 0;
     }
 
-    public function create(string $name, string $email, string $phone, string $password, string $role = 'customer'): int
+    public function create(string $name, string $email, string $phone, string $password, string $address, string $role = 'customer'): int
     {
         $hash = password_hash($password, PASSWORD_BCRYPT);
         $this->query(
-            'INSERT INTO users (name, email, phone, password_hash, role) VALUES (:name, :email, :phone, :hash, :role)',
-            [':name' => $name, ':email' => $email, ':phone' => $phone, ':hash' => $hash, ':role' => $role]
+            'INSERT INTO users (name, email, phone, address, password_hash, role) VALUES (:name, :email, :phone, :address, :hash, :role)',
+            [':name' => $name, ':email' => $email, ':phone' => $phone, ':address' => $address, ':hash' => $hash, ':role' => $role]
         );
-        return (int) $this->db->lastInsertId(); 
+        return (int) $this->db->lastInsertId();
     }
 
     public function getAll(): array

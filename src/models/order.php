@@ -30,9 +30,14 @@ class orderModel extends BaseModel
 
     public function getOrdersByUser(int $user_id)
     {
-        return $this->query('SELECT * FROM orders WHERE user_id=:user_id', [
+        return $this->query('SELECT * FROM orders WHERE user_id=:user_id ORDER BY ordered_at DESC', [
             ':user_id' => $user_id
-        ])->fetch();
+        ])->fetchAll();
+    }
+
+    public function getAllOrderAdmin()
+    {
+        return $this->query('SELECT * FROM orders  ORDER BY ordered_at DESC')->fetchAll();
     }
 
     public function updateStatus(int $id, string $status)
@@ -61,7 +66,7 @@ class orderModel extends BaseModel
             'refunded'
         ], true)) return false;
 
-        $this->query('UPDATE orders SET status=:status WHERE id=:id', [
+        $this->query('UPDATE orders SET payment_status=:status WHERE id=:id', [
             ':id' => $id,
             ':status' => $status,
         ]);
@@ -83,7 +88,8 @@ class orderModel extends BaseModel
         ]);
     }
 
-    public function getDetailOrder(int $id){
+    public function getDetailOrder(int $id)
+    {
         return $this->query('SELECT
             o.id,
             o.status,
@@ -103,5 +109,58 @@ class orderModel extends BaseModel
         LIMIT 1', [
             ':id' => $id
         ])->fetch();
+    }
+
+    public function getAllPaginated(int $page = 1, int $perPage = 10, array $filters = []): array
+    {
+        $where = [];
+        $params = [];
+
+        if (!empty($filters['payment_status'])) {
+            $where[] = 'payment_status = :payment_status';
+            $params[':payment_status'] = $filters['payment_status'];
+        }
+
+        if (!empty($filters['status'])) {
+            $where[] = 'status = :status';
+            $params[':status'] = $filters['status'];
+        }
+
+        $whereSql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
+
+        // Count total
+        $countSql = "SELECT COUNT(*) FROM orders {$whereSql}";
+        $total = (int) $this->query($countSql, $params)->fetchColumn();
+
+        // Calculate pagination
+        $totalPages = max(1, (int) ceil($total / $perPage));
+        $page = max(1, min($page, $totalPages));
+        $offset = ($page - 1) * $perPage;
+
+        // Fetch data
+        $dataSql = "SELECT * FROM orders
+            {$whereSql}
+            ORDER BY ordered_at DESC
+            LIMIT {$perPage} OFFSET {$offset}";
+
+        $data = $this->query($dataSql, $params)->fetchAll();
+
+        return [
+            'data'       => $data,
+            'total'      => $total,
+            'page'       => $page,
+            'perPage'    => $perPage,
+            'totalPages' => $totalPages,
+        ];
+    }
+
+    public function getCountOfStatus()
+    {
+        return [
+            'sended'    => $this->query('SELECT COUNT(*) FROM orders WHERE status=\'sended\'')->fetchColumn(),
+            'processed' => $this->query('SELECT COUNT(*) FROM orders WHERE status=\'processed\'')->fetchColumn(),
+            'finished'  => $this->query('SELECT COUNT(*) FROM orders WHERE status=\'finished\'')->fetchColumn(),
+            'ended'     => $this->query('SELECT COUNT(*) FROM orders WHERE status=\'ended\'')->fetchColumn(),
+        ];
     }
 }

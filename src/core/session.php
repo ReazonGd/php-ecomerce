@@ -35,7 +35,7 @@ class Session
     public static function requireLogin(): void
     {
         if (!self::isLogged()) {
-            header('Location: ' . BASE_URL . '/auth/login');
+            header('Location: ' . BASE_URL . '/auth/login?from=' . $_SERVER['REQUEST_URI']);
             exit;
         }
     }

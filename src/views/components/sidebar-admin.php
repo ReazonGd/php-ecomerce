@@ -3,7 +3,7 @@ $currentUrl = trim($_GET['url'] ?? '', '/');
 $segments = explode('/', $currentUrl);
 $activeMenu = $segments[1] ?? 'dashboard';
 ?>
-<aside class="bg-brand-secondary p-6 rounded-xl border border-white/10 h-fit flex flex-col gap-6 shadow-lg">
+<aside class="non-print bg-brand-secondary p-6 rounded-xl border border-white/10 h-fit flex flex-col gap-6 shadow-lg">
     <!-- User Info Header -->
     <div class="flex items-center gap-4 pb-4 border-b border-white/5">
         <div class="w-12 h-12 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary font-bold text-lg">
@@ -29,7 +29,6 @@ $activeMenu = $segments[1] ?? 'dashboard';
                 <i data-lucide="folder" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
                 <span>Katalog</span>
             </div>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/10 <?= $activeMenu === 'catalog' ? 'text-white' : 'text-brand-mute' ?>">4</span>
         </a>
 
         <a href="/admin/product" class="flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium transition-all group <?= $activeMenu === 'product' ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-brand-mute hover:bg-white/5 hover:text-white' ?>">
@@ -37,7 +36,6 @@ $activeMenu = $segments[1] ?? 'dashboard';
                 <i data-lucide="package" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
                 <span>Produk</span>
             </div>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/10 <?= $activeMenu === 'product' ? 'text-white' : 'text-brand-mute' ?>">18</span>
         </a>
 
         <a href="/admin/order" class="flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium transition-all group <?= $activeMenu === 'order' ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-brand-mute hover:bg-white/5 hover:text-white' ?>">
@@ -45,7 +43,6 @@ $activeMenu = $segments[1] ?? 'dashboard';
                 <i data-lucide="shopping-bag" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
                 <span>Pesanan</span>
             </div>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/10 <?= $activeMenu === 'order' ? 'text-white' : 'text-brand-mute' ?>">12</span>
         </a>
 
         <a href="/admin/user" class="flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium transition-all group <?= $activeMenu === 'user' ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-brand-mute hover:bg-white/5 hover:text-white' ?>">
@@ -53,7 +50,6 @@ $activeMenu = $segments[1] ?? 'dashboard';
                 <i data-lucide="users" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
                 <span>User</span>
             </div>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/10 <?= $activeMenu === 'user' ? 'text-white' : 'text-brand-mute' ?>">36</span>
         </a>
     </nav>
 

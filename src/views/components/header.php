@@ -49,18 +49,34 @@
                 </a>
             </div>
 
-            <!-- Desktop Nav Links (hidden on mobile) -->
-            <div class="hidden md:flex items-center gap-6">
-                <a href="/" class="text-sm font-medium text-white/80 hover:text-white transition-colors">Home</a>
-                <a href="/browse" class="text-sm font-medium text-white/80 hover:text-white transition-colors">Produk</a>
-                
-                <?php if (Session::isLogged() && Session::get('role') === 'admin'): ?>
-                    <a href="/admin/dashboard" class="text-sm font-medium text-white/80 hover:text-white transition-colors">Dashboard</a>
-                <?php endif; ?>
-            </div>
 
-            <!-- Desktop Auth Buttons (hidden on mobile) -->
-            <div class="hidden md:flex items-center gap-2">
+            <div class="hidden md:flex items-center gap-4">
+                <!-- Desktop Nav Links (hidden on mobile) -->
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="/" class="text-sm font-medium text-white/80 hover:text-white transition-colors">Home</a>
+                    <a href="/browse" class="text-sm font-medium text-white/80 hover:text-white transition-colors">Produk</a>
+
+                    <?php if (Session::isLogged() && Session::get('role') === 'admin'): ?>
+                        <a href="/admin/dashboard" class="text-sm font-medium text-white/80 hover:text-white transition-colors">Dashboard</a>
+                    <?php else: ?>
+                        <form class="flex gap-1" action="/browse" method="GET">
+                            <input
+                                type="text"
+                                id="filter-search"
+                                name="search"
+                                value="<?= htmlspecialchars($_GET['search'] ?? '') ?>"
+                                placeholder="cari barang"
+                                class="w-full bg-brand-primary border border-white/10 rounded-lg px-3 py-1 text-sm text-white placeholder:text-brand-mute focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all">
+
+                            <button type="submit" class="px-3 py-1 bg-primary hover:bg-primary-dark text-white rounded-lg font-semibold flex items-center justify-center gap-2 transition-colors">
+                                <i data-lucide="search" class="w-4 h-4"></i>
+                                cari
+                            </button>
+                        </form>
+                    <?php endif; ?>
+                </div>
+
+                <!-- Desktop Auth Buttons (hidden on mobile) -->
                 <?php if (Session::isLogged()): ?>
                     <a class="border border-white/10 hover:bg-white/5 text-white px-4 py-2 rounded text-sm font-medium transition-colors" href="<?= Session::get('role') == 'admin' ? '/admin/dashboard' : '/my' ?>">
                         <i data-lucide="user" class="w-4 h-4"></i>

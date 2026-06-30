@@ -111,10 +111,11 @@ class ProductModel extends BaseModel
 
         // Search filter (name or SKU)
         if (!empty($filters['search'])) {
-            $where[] = '(p.name LIKE :search_name OR p.sku LIKE :search_sku)';
+            $where[] = '(p.name LIKE :search_name OR p.sku LIKE :search_sku OR p.description LIKE :search_desc )';
             $searchTerm = '%' . $filters['search'] . '%';
             $params[':search_name'] = $searchTerm;
             $params[':search_sku'] = $searchTerm;
+            $params[':search_desc'] = $searchTerm;
         }
 
         // Catalog filter
@@ -212,6 +213,18 @@ class ProductModel extends BaseModel
                 ':image_url' => $image_url,
                 ':catalog_id' => $catalog_id,
                 ':is_active' => $is_active,
+            ]
+        );
+    }
+
+    public function updateStock(int $id, int $stock_qty): void
+    {
+
+        $this->query(
+            'UPDATE products SET stock_qty=:stock_qty WHERE id=:id',
+            [
+                ':id' => $id,
+                ':stock_qty' => $stock_qty
             ]
         );
     }

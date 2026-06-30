@@ -4,12 +4,18 @@ class AdminController
 {
     private ProductModel $product;
     private UserModel $users;
+    private cartsModel $carts;
+    private cartItemsModel $cartItems;
+    private orderModel $order;
 
     public function __construct()
     {
         Session::requireAdmin();
         $this->product = new ProductModel();
         $this->users = new UserModel();
+        $this->order = new orderModel();
+        $this->carts = new cartsModel();
+        $this->cartItems = new cartItemsModel();
     }
 
     public function get_index()
@@ -21,7 +27,20 @@ class AdminController
 
     public function get_dashboard()
     {
-        view('admin/dashboard', ['pageTitle' => 'Dashboard Admin - KOMP JAYA']);
+        $filter = [
+            'status' => '',
+            'payment_status' =>  '',
+        ];
+
+        $filteredOrder = $this->order->getAllPaginated(0, 5, $filter);
+        $order_counter = $this->order->getCountOfStatus();
+
+        view('admin/dashboard', [
+            'pageTitle' => 'Dashboard Admin - KOMP JAYA',
+            'orders' => $filteredOrder['data'],
+            'pagination' => $filteredOrder,
+            'count' => $order_counter
+        ]);
     }
 
     public function get_catalog($subAction = 'index', $id = null)
@@ -69,9 +88,64 @@ class AdminController
     public function get_order($subAction = 'index', $id = null)
     {
         if ($subAction === 'show') {
-            view('admin/order/show', ['pageTitle' => 'Rincian Pesanan - KOMP JAYA', 'id' => $id]);
+            if (!filter_var($id, FILTER_VALIDATE_INT)) notFound();
+
+            $id = (int) $id;
+            $order = $this->order->getOrderById($id);
+            if (!$order) notFound();
+
+            $userData = $this->users->findById($order['user_id']);
+            $cart = $this->carts->getCartById($order['cart_id']);
+
+            // show all product even its ont active.  
+            $cartList = $this->cartItems->getItemsByCartId($order['cart_id'], false);
+
+            view('admin/order/show', [
+                'pageTitle' => 'Rincian Pesanan - KOMP JAYA',
+                'id' => $id,
+                'cart' => $cart,
+                'order' => $order,
+                'cartList' => $cartList,
+                'userData' => $userData
+            ]);
         } else {
-            view('admin/order/index', ['pageTitle' => 'Kelola Pesanan - KOMP JAYA']);
+            $page = (int) ($_GET['page'] ?? 0);
+            $filter = [
+                'status' => trim($_GET['status_filter'] ?? ''),
+                'payment_status' => $_GET['payment_status'] ?? '',
+            ];
+
+            $filteredOrder = $this->order->getAllPaginated($page, 5, $filter);
+
+            view('admin/order/index', [
+                'pageTitle' => 'Kelola Pesanan - KOMP JAYA',
+                'orders' => $filteredOrder['data'],
+                'pagination' => $filteredOrder,
+                'filters'    => $filter,
+            ]);
+        }
+    }
+
+    public function post_order($subAction = 'index', $id = null)
+    {
+        if ($subAction === 'update-status') {
+
+            $status = $_POST['status'] ?? '';
+
+            if (empty($status) || !in_array($status, ['processed', 'finished', 'ended'])) notAllowed();
+            if (!filter_var($id, FILTER_VALIDATE_INT)) notFound();
+
+            $id = (int) $id;
+
+            $order = $this->order->getOrderById($id);
+            if (!$order) notFound();
+
+            $this->order->updateStatus($id, $status);
+
+            Session::flash('success', 'Berhasil mengubah status pesanan!');
+            header('Location: ' . BASE_URL . '/admin/order/show/' . $id);
+        } else {
+            notFound();
         }
     }
 
@@ -135,7 +209,6 @@ class AdminController
                 header('Location: ' . BASE_URL . '/admin/catalog');
                 break;
         }
-       
     }
 
     public function post_product($subAction = 'index', $id = null)
@@ -173,7 +246,7 @@ class AdminController
                     exit;
                 }
 
-                if ($id) { 
+                if ($id) {
                     $this->product->update($id, $name, $description, $price, $stock_qty, $sku, $image_url, $catalog_id, $is_active);
                     Session::flash('success', 'Berhasil mengpudate produk!');
                 } else {

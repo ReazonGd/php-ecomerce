@@ -1,3 +1,11 @@
+<?php
+
+$orders = $orders ?? [];
+$pagination = $pagination ?? [];
+$count = $count ?? [];
+
+?>
+
 <section class="max-w-[67rem] mx-auto px-5 py-8 flex flex-col gap-6 w-full">
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/10 pb-5">
         <div>
@@ -16,8 +24,8 @@
         <!-- Main Dashboard Content -->
         <main class="flex flex-col gap-6">
             <!-- KPI Counters Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Total User -->
+            <!-- <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Total User --
                 <div class="bg-brand-secondary p-5 rounded-xl border border-white/10 flex items-center justify-between shadow-lg">
                     <div>
                         <p class="text-xs font-bold text-brand-mute uppercase tracking-wider mb-1">Total User</p>
@@ -32,7 +40,7 @@
                     </div>
                 </div>
 
-                <!-- Total Produk -->
+                <!-- Total Produk --
                 <div class="bg-brand-secondary p-5 rounded-xl border border-white/10 flex items-center justify-between shadow-lg">
                     <div>
                         <p class="text-xs font-bold text-brand-mute uppercase tracking-wider mb-1">Total Produk</p>
@@ -47,7 +55,7 @@
                     </div>
                 </div>
 
-                <!-- Pesanan Hari Ini -->
+                <!-- Pesanan Hari Ini --
                 <div class="bg-brand-secondary p-5 rounded-xl border border-white/10 flex items-center justify-between shadow-lg sm:col-span-2 lg:col-span-1">
                     <div>
                         <p class="text-xs font-bold text-brand-mute uppercase tracking-wider mb-1">Pesanan Hari Ini</p>
@@ -61,7 +69,7 @@
                         <i data-lucide="shopping-cart" class="w-6 h-6"></i>
                     </div>
                 </div>
-            </div>
+            </div> -->
 
             <!-- Orders Status Lifecycle Section -->
             <div class="bg-brand-secondary p-6 rounded-xl border border-white/10 shadow-lg flex flex-col gap-5">
@@ -70,7 +78,7 @@
                         <i data-lucide="activity" class="w-5 h-5 text-primary"></i>
                         Status Pesanan Aktif
                     </h2>
-                    <p class="text-xs text-brand-mute mt-1">Distribusi dan alur status dari 34 total pesanan terkini</p>
+                    <p class="text-xs text-brand-mute mt-1">Distribusi dan alur status dari <?= $pagination['total'] ?> total pesanan terkini</p>
                 </div>
 
                 <!-- Lifecycle Grid Cards -->
@@ -81,7 +89,7 @@
                             <i data-lucide="send" class="w-16 h-16"></i>
                         </div>
                         <span class="inline-block bg-sky-500/20 text-sky-400 text-[10px] px-2 py-0.5 rounded border border-sky-500/30 font-semibold mb-2">SENDED</span>
-                        <h4 class="text-2xl font-bold text-white">3</h4>
+                        <h4 class="text-2xl font-bold text-white"><?= $count['sended'] ?></h4>
                         <p class="text-[10px] text-brand-mute mt-1">Baru masuk & menanti konfirmasi</p>
                     </div>
 
@@ -91,7 +99,7 @@
                             <i data-lucide="cog" class="w-16 h-16"></i>
                         </div>
                         <span class="inline-block bg-amber-500/20 text-amber-400 text-[10px] px-2 py-0.5 rounded border border-amber-500/30 font-semibold mb-2">PROCESSED</span>
-                        <h4 class="text-2xl font-bold text-white">4</h4>
+                        <h4 class="text-2xl font-bold text-white"><?= $count['processed'] ?></h4>
                         <p class="text-[10px] text-brand-mute mt-1">Sedang dikemas di gudang</p>
                     </div>
 
@@ -101,7 +109,7 @@
                             <i data-lucide="truck" class="w-16 h-16"></i>
                         </div>
                         <span class="inline-block bg-emerald-500/20 text-emerald-400 text-[10px] px-2 py-0.5 rounded border border-emerald-500/30 font-semibold mb-2">FINISHED</span>
-                        <h4 class="text-2xl font-bold text-white">12</h4>
+                        <h4 class="text-2xl font-bold text-white"><?= $count['finished'] ?></h4>
                         <p class="text-[10px] text-brand-mute mt-1">Sudah terkirim ke customer</p>
                     </div>
 
@@ -111,7 +119,7 @@
                             <i data-lucide="check-square" class="w-16 h-16"></i>
                         </div>
                         <span class="inline-block bg-white/10 text-brand-mute text-[10px] px-2 py-0.5 rounded border border-white/10 font-semibold mb-2">ENDED</span>
-                        <h4 class="text-2xl font-bold text-white">15</h4>
+                        <h4 class="text-2xl font-bold text-white"><?= $count['ended'] ?></h4>
                         <p class="text-[10px] text-brand-mute mt-1">Transaksi selesai/diarsipkan</p>
                     </div>
                 </div>
@@ -136,57 +144,39 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-white/10">
-                                <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider">ID</th>
-                                <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider">Customer</th>
+                                <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider">ID Pesanan</th>
+                                <!-- <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider">Customer</th> -->
                                 <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider">Tanggal</th>
-                                <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider">Total</th>
                                 <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider">Status</th>
-                                <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider text-right">Aksi</th>
+                                <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider text-right">Total</th>
+                                <th class="pb-3 text-xs font-bold text-brand-mute uppercase tracking-wider text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="border-b border-white/5 last:border-none hover:bg-white/5 transition-colors">
-                                <td class="py-4 text-sm font-semibold text-white">#1239</td>
-                                <td class="py-4 text-sm text-white">Budi Setiadi</td>
-                                <td class="py-4 text-sm text-brand-mute">Hari Ini, 09:30</td>
-                                <td class="py-4 text-sm font-medium text-white">Rp850.000</td>
-                                <td class="py-4 text-sm">
-                                    <span class="inline-block bg-sky-500/20 text-sky-400 text-xs px-2 py-0.5 rounded border border-sky-500/30 font-medium">sended</span>
-                                </td>
-                                <td class="py-4 text-sm text-right">
-                                    <a href="/admin/order/show/1239" class="bg-primary/20 hover:bg-primary/30 text-primary border border-primary/30 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
-                                        Rincian
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="border-b border-white/5 last:border-none hover:bg-white/5 transition-colors">
-                                <td class="py-4 text-sm font-semibold text-white">#1238</td>
-                                <td class="py-4 text-sm text-white">Ahmad Fauzi</td>
-                                <td class="py-4 text-sm text-brand-mute">Hari Ini, 08:15</td>
-                                <td class="py-4 text-sm font-medium text-white">Rp1.200.000</td>
-                                <td class="py-4 text-sm">
-                                    <span class="inline-block bg-amber-500/20 text-amber-400 text-xs px-2 py-0.5 rounded border border-amber-500/30 font-medium">processed</span>
-                                </td>
-                                <td class="py-4 text-sm text-right">
-                                    <a href="/admin/order/show/1238" class="bg-primary/20 hover:bg-primary/30 text-primary border border-primary/30 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
-                                        Rincian
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="border-b border-white/5 last:border-none hover:bg-white/5 transition-colors">
-                                <td class="py-4 text-sm font-semibold text-white">#1237</td>
-                                <td class="py-4 text-sm text-white">Siti Rahma</td>
-                                <td class="py-4 text-sm text-brand-mute">Hari Ini, 07:05</td>
-                                <td class="py-4 text-sm font-medium text-white">Rp420.000</td>
-                                <td class="py-4 text-sm">
-                                    <span class="inline-block bg-sky-500/20 text-sky-400 text-xs px-2 py-0.5 rounded border border-sky-500/30 font-medium">sended</span>
-                                </td>
-                                <td class="py-4 text-sm text-right">
-                                    <a href="/admin/order/show/1237" class="bg-primary/20 hover:bg-primary/30 text-primary border border-primary/30 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
-                                        Rincian
-                                    </a>
-                                </td>
-                            </tr>
+                            <?php foreach ($orders as $od): ?>
+                                <tr class="border-b border-white/5 last:border-none hover:bg-white/5 transition-colors">
+                                    <td class="py-4 text-sm text-white"><strong>#<?= $od['id'] ?></strong></td>
+                                    <!-- <td class="py-4 text-sm text-white"><strong>#<?= $od[''] ?></strong></td> -->
+                                    <td class="py-4 text-sm text-white"><?= (new DateTime($od['ordered_at']))->format('d-m-Y') ?></td>
+                                    <td class="py-4 text-sm">
+                                        <?php if ($od['status'] === 'sended'): ?>
+                                            <span class="inline-block bg-sky-500/20 text-sky-400 text-xs px-2.5 py-0.5 rounded border border-sky-500/30 font-medium">sended</span>
+                                        <?php elseif ($od['status'] === 'processed'): ?>
+                                            <span class="inline-block bg-amber-500/20 text-amber-400 text-xs px-2.5 py-0.5 rounded border border-amber-500/30 font-medium">processed</span>
+                                        <?php elseif ($od['status'] === 'finished'): ?>
+                                            <span class="inline-block bg-emerald-500/20 text-emerald-400 text-xs px-2.5 py-0.5 rounded border border-emerald-500/30 font-medium">finished</span>
+                                        <?php else: ?>
+                                            <span class="inline-block bg-white/10 text-brand-mute text-xs px-2.5 py-0.5 rounded border border-white/10 font-medium">ended</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td class="py-4 text-sm text-right text-white">Rp <?= number_format($od['total_amount'], 0, ',', '.'); ?></td>
+                                    <td class="py-4 text-sm text-center">
+                                        <a href="/admin/order/show/<?= $od['id'] ?>" class="bg-primary/20 hover:bg-primary/30 text-primary border border-primary/30 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                                            Detail
+                                        </a>
+                                    </td>
+                                </tr>
+                            <?php endforeach ?>
                         </tbody>
                     </table>
                 </div>

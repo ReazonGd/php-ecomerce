@@ -108,8 +108,9 @@ class cartItemsModel extends BaseModel
 
 
 
-    public function getItemsByCartId(int $cart_id)
+    public function getItemsByCartId(int $cart_id, $onlyActiveProduct = true)
     {
+        $optional_condition = $onlyActiveProduct ? " AND p.is_active = 1" : "";
         return $this->query(
             "SELECT
             ci.id,
@@ -132,9 +133,9 @@ class cartItemsModel extends BaseModel
         INNER JOIN products p
             ON p.id = ci.product_id
         WHERE
-            c.id = :id",
+            c.id = :id {$optional_condition}",
             [
-                ':id' => $cart_id
+                ':id' => $cart_id,
             ]
         )->fetchAll();
     }
@@ -163,6 +164,7 @@ class cartItemsModel extends BaseModel
             ':user_id' => $user_id
         ]);
     }
+
     // public function findItem() {}
     // public function clearCart() {}
     // public function calculateTotal() {}

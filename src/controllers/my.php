@@ -26,13 +26,14 @@ class myController
         $userData = $this->user->findById($user_id);
         $cartData = $this->carts->getOpenCartsByUserId($user_id);
         $cartList = $this->cartItems->getAllItemOnActiveCart($user_id);
-
+        $orders   = $this->order->getOrdersByUser($user_id);
 
         view('user/profile', [
             'pageTitle' => 'profilku',
             'userData' => $userData,
             'cartData' => $cartData,
-            'cartList' => $cartList
+            'cartList' => $cartList,
+            'orders' => $orders
         ]);
     }
 
@@ -49,10 +50,12 @@ class myController
             if (!$order) notFound();
 
             if ($order['user_id'] !== $user_id) notAllowed();
-            
+
             $userData = $this->user->findById($user_id);
             $cart = $this->carts->getCartById($order['cart_id']);
-            $cartList = $this->cartItems->getItemsByCartId($order['cart_id']);
+
+            // show all product even its ont active.  
+            $cartList = $this->cartItems->getItemsByCartId($order['cart_id'], false);
 
             view('user/transaction-detail', [
                 'pageTitle' => 'transaksi #' . $id,
@@ -61,6 +64,60 @@ class myController
                 'cartList' => $cartList,
                 'userData' => $userData
             ]);
+        }
+    }
+
+    public function post_transaction($subAction = 'index', $id = null)
+    {
+        if ($subAction == 'index')
+            notFound();
+        else if ($subAction == 'finish') {
+            if (!filter_var($id, FILTER_VALIDATE_INT)) notFound();
+
+            $user_id    = Session::get('user_id');
+
+            $id = (int) $id;
+            $order = $this->order->getOrderById($id);
+            if (!$order) notFound();
+
+            if ($order['user_id'] !== $user_id) notAllowed();
+
+            $this->order->updateStatus($id, 'ended');
+            header('Location: ' . BASE_URL . '/my/transaction/' . $id);
+        } else if ($subAction == 'pay') {
+            if (!filter_var($id, FILTER_VALIDATE_INT)) notFound();
+
+            $user_id    = Session::get('user_id');
+
+            $id = (int) $id;
+            $order = $this->order->getOrderById($id);
+            if (!$order) notFound();
+
+            if ($order['user_id'] !== $user_id) notAllowed();
+
+            $cartList = $this->cartItems->getItemsByCartId($order['cart_id']);
+
+            $this->product->beginTransaction();
+
+            foreach ($cartList as $item) {
+                $product = $this->product->findById($item['product_id']);
+
+                if (!$product) continue;
+                if ($product['stock_qty'] < $item['quantity']) {
+                    $this->product->rollBack();
+                    Session::flash('error', 'stok produk tidak mencukupi.');
+                    header('Location: ' . BASE_URL . '/my/transaction/' . $id);
+                    exit;
+                }
+
+                $this->product->updateStock($item['product_id'], $product['stock_qty'] -  $item['quantity']);
+            }
+
+            $this->product->commit();
+
+            $this->order->updatePaymentStatus($id, 'paid');
+
+            header('Location: ' . BASE_URL . '/my/transaction/' . $id);
         }
     }
 
@@ -78,9 +135,6 @@ class myController
             'cartList' => $cartList
         ]);
     }
-
-    public function post_transaction() {}
-
 
     public function post_cart($mode = 'index', ?int $id = null)
     {
@@ -138,7 +192,7 @@ class myController
         $notes = trim($_POST['notes'] ?? '');
 
         $open_cart = $this->carts->getOpenCartByUserId($user_id);
-        if (!$open_cart) {
+        if (!$open_cart || empty($open_cart)) {
             Session::flash('errors', 'keranjang kosong atau tidak ada.');
             header('Location: ' . BASE_URL . $from);
         }
@@ -159,9 +213,9 @@ class myController
         $ppn = $total * 0.11;
         $grandTotal = $total + $ppn;
 
-        $this->order->createOrder($user_id, $open_cart['id'], $grandTotal, $payment, $notes, $shipping_address);
-        $order_id = $this->carts->updateStatus($open_cart['id'], 'checked_out');
+        $order_id = $this->order->createOrder($user_id, $open_cart['id'], $grandTotal, $payment, $notes, $shipping_address);
+        $this->carts->updateStatus($open_cart['id'], 'checked_out');
 
-        header('Location: ' . BASE_URL . '/my/payment/' . $order_id);
+        header('Location: ' . BASE_URL . '/my/transaction/' . $order_id);
     }
 }
