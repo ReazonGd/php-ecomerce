@@ -4,8 +4,8 @@ services:
   web:
     build: .
     container_name: ecomerce-komputer
-    ports: 
-      - "8080:80"
+    # ports: 
+    #   - "8080:80"
     volumes:
       - ./src:/var/www/html
     depends_on:
@@ -20,21 +20,21 @@ services:
       MYSQL_DATABASE: ecommerce
     volumes:
       - db_data:/var/lib/mysql
-      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./database/export-1JULY.sql:/docker-entrypoint-initdb.d/init.sql
     restart: no
 
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    container_name: phpmyadmin
-    ports:
-      - "8081:80"
-    environment:
-      PMA_HOST: db
-      PMA_PORT: 3306
-      MYSQL_ROOT_PASSWORD: 12345678
-    depends_on:
-      - db
-    restart: no
+  # phpmyadmin:
+  #   image: phpmyadmin/phpmyadmin
+  #   container_name: phpmyadmin
+  #   ports:
+  #     - "8081:80"
+  #   environment:
+  #     PMA_HOST: db
+  #     PMA_PORT: 3306
+  #     MYSQL_ROOT_PASSWORD: 12345678
+  #   depends_on:
+  #     - db
+  #   restart: no
 
 volumes:
   db_data:
